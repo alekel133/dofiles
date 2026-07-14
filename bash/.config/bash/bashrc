@@ -1,0 +1,33 @@
+#
+#
+# ~/.bashrc
+#
+
+# If not running interactively, don't do anything
+[[ $- != *i* ]] && return
+
+# Path
+export PATH="$PATH:/home/xander/go/bin/"
+
+# Alias
+alias ls='ls --color=auto'
+alias grep='grep --color=auto'
+alias vim="nvim"
+alias sudo="doas"
+
+
+# Powershell
+clear=$(printf '\[\033[0m\]')
+cyan=$(printf '\[\033[36m\]')
+yellow=$(printf '\[\033[33m\]')
+green=$(printf '\[\033[32m\]')
+PS1="\u${green}@${cyan}\h${clear}:${yellow}\W${clear}> "
+
+# AI Generated TMUX auto launch code -- Proceed with Caution --
+# Automatically start tmux in interactive shells
+if command -v tmux &> /dev/null && [ -n "$PS1" ] && [ -z "$TMUX" ] && [[ ! "$TERM" =~ screen ]] && [[ ! "$TERM" =~ tmux ]]; then
+    exec tmux new-session
+fi
+
+# Load Angular CLI autocompletion.
+source <(ng completion script)
